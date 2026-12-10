@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Smart Water Tank</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+
+</head>
+
+<body>
+
+  <header>
+
+    <div>
+      <h1>Smart Water Tank</h1>
+      <p>Real-time monitoring and pump control</p>
+    </div>
+
+    <div id="status" class="status offline">
+
+      <span class="dot"></span>
+
+      <span id="status-text">
+        Device offline
+      </span>
+
+    </div>
+
+  </header>
+
+
+  <main>
+
+
+    <!-- ==========================================
+         TANK + READINGS
+         ========================================== -->
+
+    <section class="tank-section">
+
+      <div class="tank-card">
+
+        <h2>Water Tank</h2>
+
+        <div class="tank">
+
+          <div
+            id="water"
+            class="water"
+          >
+
+            <div class="wave"></div>
+
+          </div>
+
+        </div>
+
+        <div class="tank-percentage">
+
+          <span id="tank-percentage">
+            0%
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="readings">
+
+
+        <div class="card">
+
+          <h2>Water Depth</h2>
+
+          <p class="value">
+
+            <span id="sensor1-value">
+              --
+            </span>
+
+            <span class="unit">
+              cm
+            </span>
+
+          </p>
+
+        </div>
+
+
+        <div class="card">
+
+          <h2>Water Level</h2>
+
+          <p class="value">
+
+            <span id="sensor2-value">
+              --
+            </span>
+
+            <span class="unit">
+              %
+            </span>
+
+          </p>
+
+        </div>
+
+
+      </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         GRAPH
+         ========================================== -->
+
+    <section class="chart-card">
+
+      <h2>Live Water Level</h2>
+
+      <canvas id="chart"></canvas>
+
+    </section>
+
+
+    <!-- ==========================================
+         PUMP CONTROL
+         ========================================== -->
+
+    <section class="controls">
+
+      <h2>Pump Control</h2>
+
+      <div class="actuator-row">
+
+        <span>
+          Pump
+        </span>
+
+        <button
+          id="actuator1-on"
+          class="btn on"
+        >
+          ON
+        </button>
+
+        <button
+          id="actuator1-off"
+          class="btn off"
+        >
+          OFF
+        </button>
+
+      </div>
+
+      <p
+        id="command-feedback"
+        class="feedback"
+      ></p>
+
+    </section>
+
+
+  </main>
+
+
+  <script src="/socket.io/socket.io.js"></script>
+
+  <script src="app.js"></script>
+
+</body>
+
+</html>
